@@ -31,6 +31,18 @@ export default async function About() {
       <FeatureRow title={c.foundationTitle} image={c.foundationImage} flip tone="mist">
         <Paragraphs text={c.foundationText} />
       </FeatureRow>
+      {c.partners.some((p) => p.logoImage) && (
+        <Section>
+          <h2 className="mb-10 text-center font-display text-h2">{c.partnersHeading}</h2>
+          <ul className="flex flex-wrap items-center justify-center gap-10">
+            {c.partners.filter((p) => p.logoImage).map((p) => {
+              // eslint-disable-next-line @next/next/no-img-element
+              const logo = <img src={p.logoImage} alt={p.name || 'Partner'} loading="lazy" className="h-20 w-40 object-contain" />
+              return <li key={p.logoImage}>{/^https?:/.test(p.website) ? <a href={p.website} target="_blank" rel="noreferrer">{logo}</a> : logo}</li>
+            })}
+          </ul>
+        </Section>
+      )}
       <CallToAction page="about" />
     </>
   )

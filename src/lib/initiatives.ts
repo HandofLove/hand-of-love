@@ -4,6 +4,7 @@ import { photo } from '@/lib/photos'
 import { publicClient } from '@/lib/supabase/public'
 
 export type Initiative = {
+  photos?: string[]
   slug: string
   title: string
   year: string
@@ -92,6 +93,7 @@ export async function getInitiatives(): Promise<Initiative[]> {
     summary: r.summary ?? '',
     facts: r.facts ?? [],
     body: r.body ?? doc([]),
+    photos: r.photos ?? [],
     image: r.cover_image || photo('initiative-weekly'),
   }))
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Ways to give' }
 
 export default async function Give() {
   const c = await getContent('give')
-  const s = await getContent('footer')
+  const s = await getContent('contact')
   return (
     <>
       <PageHeader title={c.title} image={c.bannerImage}>

@@ -1,6 +1,6 @@
 'use server'
 
-import { updateTag } from 'next/cache'
+import { refresh, updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { defaults } from '@/lib/content'
 import { starterGallery } from '@/lib/gallery'
@@ -24,6 +24,7 @@ export async function saveInitiative(id: string | null, _: string, form: FormDat
     summary: text('summary'),
     cover_image: text('cover_image') || null,
     body: JSON.parse(text('body')),
+    photos: JSON.parse(text('photos') || '[]'),
     facts: text('facts').split('\n').filter((l) => l.includes(':')).map((l) => {
       const [label, ...rest] = l.split(':')
       return { label: label.trim(), value: rest.join(':').trim() }
@@ -75,4 +76,10 @@ export async function savePage(key: string, data: object) {
   if (error) return error.message
   updateTag('content')
   return 'Saved'
+}
+
+export async function deleteResponse(id: string) {
+  const db = await requireAdmin()
+  check(await db.from('form_responses').delete().eq('id', id))
+  refresh()
 }

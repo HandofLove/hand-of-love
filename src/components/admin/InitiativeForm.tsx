@@ -15,13 +15,14 @@ export const input = 'mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 
 
 export type Row = {
   id: string; slug: string; title: string; year: string; area: string; summary: string
-  cover_image: string | null; body: object | null; facts: { label: string; value: string }[]; published: boolean
+  cover_image: string | null; body: object | null; photos?: string[]; facts: { label: string; value: string }[]; published: boolean
 }
 
 export function InitiativeForm({ row }: { row: Row | null }) {
   const [error, action, pending] = useActionState(saveInitiative.bind(null, row?.id ?? null), '')
   const [cover, setCover] = useState(row?.cover_image ?? '')
   const [status, setStatus] = useState('')
+  const [photos, setPhotos] = useState(row?.photos ?? [])
   const editor = useEditor({
     extensions: [StarterKit],
     content: row?.body ?? '',
@@ -75,34 +76,42 @@ export function InitiativeForm({ row }: { row: Row | null }) {
               <EditorContent editor={editor} />
             </div>
           </div>
+          <div>
+            <p className="mb-1 font-medium">Photos on this initiative’s page</p>
+            <input type="file" accept="image/*" multiple aria-label="Add photos" onChange={async (e) => {
+              const files = [...(e.target.files ?? [])]
+              e.target.value = ''
+              setStatus('Uploading…')
+              try {
+                for (const file of files) {
+                  const { url } = await upload(file)
+                  setPhotos((old) => [...old, url])
+                }
+                setStatus('Uploaded')
+              } catch (err) { setStatus(`Upload failed: ${(err as Error).message}`) }
+            }} />
+            <div className="mt-3 flex flex-wrap gap-2">
+              {photos.map((src) => (
+                <button key={src} type="button" title="Remove photo" onClick={() => setPhotos(photos.filter((p) => p !== src))} className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="" className="size-20 rounded-lg object-cover" />
+                  <span className="absolute right-1 top-1 rounded bg-white px-1 text-red-700">×</span>
+                </button>
+              ))}
+            </div>
+            <input type="hidden" name="photos" value={JSON.stringify(photos)} />
+          </div>
         </div>
         <div className="space-y-5">
           <div className={card}>
             <label className="flex items-center justify-between font-medium">Published<input type="checkbox" name="published" defaultChecked={row?.published} className="size-4 accent-brand" /></label>
           </div>
           <div className={card}>
-            {/* <ImageDrop label="Cover photo" src={cover} status={status} onFile={async (file) => {
+            <ImageDrop label="Cover photo" src={cover} status={status} onFile={async (file) => {
               setStatus('Uploading…')
               try { setCover((await upload(file)).url); setStatus('Uploaded') }
               catch (err) { setStatus(`Upload failed: ${(err as Error).message}`) }
-            }} /> */}
-
-            <ImageDrop
-  label="Cover photo"
-  src={cover}
-  status={status}
-  onFile={async (file) => {
-    setStatus('Uploading…')
-
-    try {
-      const result = await upload(file)
-      setCover(result.url)
-      setStatus('Uploaded')
-    } catch (err) {
-      setStatus(`Upload failed: ${(err as Error).message}`)
-    }
-  }}
-/>
+            }} />
             <input type="hidden" name="cover_image" value={cover} />
           </div>
           <div className={card}>

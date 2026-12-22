@@ -37,36 +37,28 @@ function Group({ value, onChange }: { value: Fields; onChange: (v: Fields) => vo
     }
     if (/image|circle/i.test(k)) {
       return (
-        // <ImageDrop key={k} label={label(k)} src={v as string} status={status} onFile={async (file) => {
-        //   setStatus('Uploading…')
-        //   try { set((await upload(file)).url); setStatus('Uploaded. Remember to save.') }
-        //   catch (err) { setStatus(`Upload failed: ${(err as Error).message}`) }
-        // }} />
-
-<ImageDrop
-  key={k}
-  label={label(k)}
-  src={v as string}
-  status={status}
-  onFile={async (file) => {
-    setStatus('Uploading…')
-
-    try {
-      const result = await upload(file)
-      set(result.url)
-      setStatus('Uploaded. Remember to save.')
-    } catch (err) {
-      setStatus(`Upload failed: ${(err as Error).message}`)
+        <ImageDrop key={k} label={label(k)} src={v as string} status={status} onFile={async (file) => {
+          setStatus('Uploading…')
+          try { set((await upload(file)).url); setStatus('Uploaded. Remember to save.') }
+          catch (err) { setStatus(`Upload failed: ${(err as Error).message}`) }
+        }} />
+      )
     }
-  }}
-/>
-
+    const choices = k === 'type' ? ['Short answer', 'Long answer', 'Email', 'Phone', 'Multiple choice'] : k === 'required' ? ['No', 'Yes'] : null
+    if (choices) {
+      return (
+        <label key={k} className="block">
+          {label(k)}
+          <select className={input} value={v as string} onChange={(e) => set(e.target.value)}>
+            {choices.map((o) => <option key={o}>{o}</option>)}
+          </select>
+        </label>
       )
     }
     const list = Array.isArray(v)
     return (
       <label key={k} className="block">
-        {label(k)}{list && ' (one per line)'}
+        {label(k)}{list && ' (one per line)'}{k === 'options' && ' (for multiple choice, separated by commas)'}
         <textarea rows={list || String(v).length > 70 ? 5 : 1} className={input} value={list ? (v as string[]).join('\n') : (v as string)} onChange={(e) => set(list ? e.target.value.split('\n') : e.target.value)} />
       </label>
     )
@@ -83,6 +75,8 @@ const sections: [string, RegExp][] = [
   ['Why we started', /^why/],
   ['Motto', /^motto/],
   ['Our foundation', /^foundation/],
+  ['Form questions', /^(questions|submit|thanks)/],
+  ['Social media links', /Link$/],
   ['Where we serve', /^areas/],
   ['Partners', /^partner[sT]/],
   ['Volunteers', /^volunteer/],
@@ -91,7 +85,8 @@ const sections: [string, RegExp][] = [
   ['Closing banner', /^cta/],
   ['Links to pages', /Label$/],
   ['Donation link', /^donateUrl/],
-  ['Contact details', /^(email|poweredBy)/],
+  ['Contact details', /^(email|phone|address|hours)/],
+  ['Small print', /^(poweredBy|copyright)/],
 ]
 
 export function ContentForm({ page, initial }: { page: string; initial: Fields }) {

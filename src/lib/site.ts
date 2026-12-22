@@ -3,7 +3,7 @@ export const site = {
   parent: 'The Onyinye Okonji Foundation',
   description:
     'Hand of Love is a faith-inspired community outreach in Lagos, expressing God’s love through compassion, generosity and lasting community impact.',
-  email: 'hello@example.org', // TODO: replace with the real address
+  email: 'handoflove.org', // TODO: replace with the real address
   donateUrl: '', // TODO: payment link, opens in a new tab
 }
 

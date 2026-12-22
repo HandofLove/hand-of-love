@@ -11,6 +11,8 @@ const titles: Record<PageKey, [string, string]> = {
   gallery: ['Gallery', '/gallery'],
   involved: ['Get involved', '/get-involved'],
   give: ['Ways to give', '/give'],
+  volunteer: ['Volunteer questions', '/get-involved'],
+  partner: ['Partner questions', '/get-involved'],
   contact: ['Contact', '/contact'],
   nav: ['Navigation bar', '/'],
   footer: ['Footer', '/'],

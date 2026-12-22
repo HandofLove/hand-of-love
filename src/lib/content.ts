@@ -15,12 +15,24 @@ export const defaults = {
     "foundationTitle": "Our foundation",
     "foundationText": "Our scriptural foundation is Isaiah 61:1–5. We believe Hand of Love was birthed by the Holy Spirit, and we keep experiencing His provision, protection and guidance.\n\nWe are convinced that every act of love, however small, can create an extraordinary impact. Hand of Love is powered by The Onyinye Okonji Foundation.",
     "foundationImage": "/photos/hero-3.jpg",
-    "ctaHeading": "Help us reach more people."
+    "ctaHeading": "Help us reach more people.",
+    "partnersHeading": "Our partners",
+    "partners": [
+      {
+        "name": "",
+        "logoImage": "",
+        "website": ""
+      }
+    ]
   },
   "contact": {
     "title": "Contact us",
     "intro": "Questions, ideas or a story to share. We would like to hear it.",
-    "bannerImage": "/photos/hero-1.jpg"
+    "bannerImage": "/photos/hero-1.jpg",
+    "email": "hello@handoflove.org",
+    "phone": "",
+    "address": "",
+    "hours": ""
   },
   "gallery": {
     "title": "Gallery",
@@ -140,8 +152,74 @@ export const defaults = {
     "involvedLabel": "Get involved",
     "contactLabel": "Contact",
     "giveLabel": "Ways to give",
-    "email": "hello@example.org",
-    "poweredBy": "Powered by The Onyinye Okonji Foundation"
+    "poweredBy": "Powered by The Onyinye Okonji Foundation",
+    "copyright": "© Copyright 2026 Hand of Love",
+    "instagramLink": "",
+    "facebookLink": "",
+    "xLink": "",
+    "tiktokLink": "",
+    "youtubeLink": "",
+    "linkedinLink": ""
+  },
+  "volunteer": {
+    "questions": [
+      {
+        "question": "Your name",
+        "type": "Short answer",
+        "options": "",
+        "required": "Yes"
+      },
+      {
+        "question": "Email",
+        "type": "Email",
+        "options": "",
+        "required": "Yes"
+      },
+      {
+        "question": "Phone",
+        "type": "Phone",
+        "options": "",
+        "required": "No"
+      },
+      {
+        "question": "How would you like to help?",
+        "type": "Long answer",
+        "options": "",
+        "required": "No"
+      }
+    ],
+    "submitText": "Send my details",
+    "thanksText": "Thank you. We will be in touch soon."
+  },
+  "partner": {
+    "questions": [
+      {
+        "question": "Your name",
+        "type": "Short answer",
+        "options": "",
+        "required": "Yes"
+      },
+      {
+        "question": "Email",
+        "type": "Email",
+        "options": "",
+        "required": "Yes"
+      },
+      {
+        "question": "Organisation (if any)",
+        "type": "Short answer",
+        "options": "",
+        "required": "No"
+      },
+      {
+        "question": "Your idea",
+        "type": "Long answer",
+        "options": "",
+        "required": "No"
+      }
+    ],
+    "submitText": "Start the conversation",
+    "thanksText": "Thank you. We will be in touch soon."
   }
 }
 
@@ -170,9 +248,9 @@ export function arrange<T extends object>(template: T, data: object = {}): T {
 }
 
 // The navigation bar and footer also pick up anything saved under the old shared "settings" entry
-export const saved = (key: string) => (key === 'nav' || key === 'footer' ? [key, 'settings'] : [key])
+export const saved = (key: string) => (key === 'contact' ? [key, 'settings', 'footer'] : key === 'nav' || key === 'footer' ? [key, 'settings'] : [key])
 export const merge = (key: string, rows: { key: string; data: object }[]) =>
-  Object.assign({}, rows.find((r) => r.key !== key)?.data, rows.find((r) => r.key === key)?.data) as object
+  Object.assign({}, ...saved(key).slice(1).map((k) => rows.find((r) => r.key === k)?.data), rows.find((r) => r.key === key)?.data) as object
 
 type Menu = Pick<(typeof defaults)['nav'], 'aboutLabel' | 'initiativesLabel' | 'galleryLabel' | 'involvedLabel' | 'contactLabel'>
 

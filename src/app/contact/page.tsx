@@ -1,38 +1,33 @@
-import { getContent } from '@/lib/content'
+import { Mail, MapPin, Phone, Clock } from 'lucide-react'
 import type { Metadata } from 'next'
-import { MailForm } from '@/components/forms/MailForm'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
-import { site } from '@/lib/site'
+import { getContent } from '@/lib/content'
 
 export const metadata: Metadata = { title: 'Contact' }
 
 export default async function Contact() {
   const c = await getContent('contact')
-  const s = await getContent('footer')
+  const details = [
+    { Icon: Mail, label: 'Email', value: c.email, href: `mailto:${c.email}` },
+    { Icon: Phone, label: 'Phone', value: c.phone, href: `tel:${c.phone.replace(/[^+\d]/g, '')}` },
+    { Icon: MapPin, label: 'Address', value: c.address },
+    { Icon: Clock, label: 'Hours', value: c.hours },
+  ].filter((d) => d.value)
+
   return (
     <>
-      <PageHeader title={c.title} image={c.bannerImage}>
-        {c.intro}
-      </PageHeader>
+      <PageHeader title={c.title} image={c.bannerImage}>{c.intro}</PageHeader>
       <Section>
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
-          <MailForm
-            subject="Message from the website"
-            to={s.email}
-            submit="Send message"
-            fields={[
-              { name: 'name', label: 'Your name', required: true },
-              { name: 'email', label: 'Email', type: 'email', required: true },
-              { name: 'message', label: 'Message', type: 'textarea', required: true },
-            ]}
-          />
-          <div className="space-y-2 text-ink/80">
-            <p className="font-semibold text-ink">Email</p>
-            <a href={`mailto:${s.email}`} className="text-brand underline underline-offset-4">{s.email}</a>
-            <p className="pt-6 text-sm">Hand of Love is powered by {site.parent}.</p>
-          </div>
-        </div>
+        <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-5">
+          {details.map(({ Icon, label, value, href }) => (
+            <li key={label} className="w-full rounded-2xl bg-mist p-8 text-center sm:w-72">
+              <Icon className="mx-auto size-7 text-brand" />
+              <p className="mt-3 font-semibold">{label}</p>
+              {href ? <a href={href} className="break-words text-brand underline underline-offset-4">{value}</a> : <p>{value}</p>}
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   )

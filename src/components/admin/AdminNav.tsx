@@ -1,6 +1,6 @@
 'use client'
 
-import { ExternalLink, HeartHandshake, House, Images, Info, LayoutList, LogOut, Mail, PanelBottom, PanelTop, Type } from 'lucide-react'
+import { ClipboardList, Inbox, ExternalLink, HeartHandshake, House, Images, Info, LayoutList, LogOut, Mail, PanelBottom, PanelTop, Type } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -13,11 +13,12 @@ const groups: { title: string; links: [string, string, keyof typeof icons][] }[]
   { title: 'Home', links: [['/admin/pages/home', 'Home page', 'Home'], ['/admin/pages/give', 'Ways to give', 'Give']] },
   { title: 'Initiatives', links: [['/admin', 'All initiatives', 'List'], ['/admin/pages/initiatives', 'Page heading & text', 'Text']] },
   { title: 'Gallery', links: [['/admin/gallery', 'Photos', 'Gallery'], ['/admin/pages/gallery', 'Page heading & text', 'Text']] },
-  { title: 'Other pages', links: [['/admin/pages/about', 'About', 'About'], ['/admin/pages/involved', 'Get involved', 'Give'], ['/admin/pages/contact', 'Contact', 'Contact']] },
+  { title: 'Get involved', links: [['/admin/pages/involved', 'Page heading & text', 'Text'], ['/admin/pages/volunteer', 'Volunteer questions', 'Questions'], ['/admin/pages/partner', 'Partner questions', 'Questions'], ['/admin/responses', 'Responses', 'Inbox']] },
+  { title: 'Other pages', links: [['/admin/pages/about', 'About', 'About'], ['/admin/pages/contact', 'Contact', 'Contact']] },
   { title: 'On every page', links: [['/admin/pages/nav', 'Navigation bar', 'Nav'], ['/admin/pages/footer', 'Footer', 'Footer']] },
 ]
 
-const icons = { Home: House, About: Info, List: LayoutList, Text: Type, Gallery: Images, Give: HeartHandshake, Contact: Mail, Nav: PanelTop, Footer: PanelBottom }
+const icons = { Home: House, About: Info, List: LayoutList, Text: Type, Gallery: Images, Give: HeartHandshake, Contact: Mail, Nav: PanelTop, Footer: PanelBottom, Questions: ClipboardList, Inbox }
 
 const item = 'flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors'
 const idle = 'text-white/65 hover:bg-white/5 hover:text-white'
