@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useState, type FormEvent } from 'react'
 import { buttonClass } from '@/components/ui/Button'
 import { browserClient } from '@/lib/supabase/client'
+import { Eye, EyeOff } from 'lucide-react'
 
 const input = 'mt-1 w-full rounded-lg border border-ink/20 bg-white px-4 py-2.5 focus-visible:border-brand'
 
@@ -44,14 +45,29 @@ export default function Login() {
             Email
             <input name="email" type="email" autoComplete="email" required className={input} />
           </label>
-          <label className="block text-sm font-medium">
-            Password
-            <input name="password" type={show ? 'text' : 'password'} autoComplete="current-password" required className={input} />
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={show} onChange={() => setShow(!show)} />
-            Show password
-          </label>
+         
+<label className="block text-sm font-medium">
+  Password
+  <div className="relative mt-1">
+    <input
+      name="password"
+      type={show ? 'text' : 'password'}
+      autoComplete="current-password"
+      required
+      className={`${input} pr-12`}
+    />
+    <button
+      type="button"
+      onClick={() => setShow((current) => !current)}
+      aria-label={show ? 'Hide password' : 'Show password'}
+      title={show ? 'Hide password' : 'Show password'}
+      className="absolute inset-y-0 right-0 flex items-center px-4 text-ink/50 hover:text-brand"
+    >
+      {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+    </button>
+  </div>
+</label>
+
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <button disabled={busy} className={buttonClass({}, 'w-full disabled:opacity-60')}>
             {busy ? 'Signing in…' : 'Sign in'}
