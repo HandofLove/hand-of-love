@@ -1,3 +1,4 @@
+import { LinkSpinner, SubmitButton } from '@/components/ui/Pending'
 import { FileText, Images, Pencil, PencilLine } from 'lucide-react'
 import Link from 'next/link'
 import { deleteInitiative, importStarter } from '@/app/admin/actions'
@@ -27,7 +28,7 @@ export default async function Admin() {
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-h2">Initiatives</h1>
-        <LinkButton href="/admin/initiatives/new" size="sm">+ New initiative</LinkButton>
+        <LinkButton href="/admin/initiatives/new" size="sm">+ New initiative <LinkSpinner /></LinkButton>
       </div>
       <dl className="mb-8 grid grid-cols-3 gap-4">
         {stats.map((s) => (
@@ -67,7 +68,7 @@ export default async function Admin() {
                 <td className="px-5 py-3 text-right">
                   <span className="flex justify-end gap-2">
                     <Link href={`/admin/initiatives/${i.id}`} title={`Edit ${i.title}`} aria-label={`Edit ${i.title}`} className={cn(iconButton, 'text-brand hover:bg-mist')}>
-                      <Pencil className="size-4" />
+                      <LinkSpinner><Pencil className="size-4" /></LinkSpinner>
                     </Link>
                     <DeleteButton name={i.title} action={deleteInitiative.bind(null, i.id)} />
                   </span>
@@ -79,7 +80,7 @@ export default async function Admin() {
         {!rows.length && (
           <form action={importStarter} className="p-10 text-center">
             <p className="mb-4">No initiatives yet.</p>
-            <button className={buttonClass({ tone: 'quiet' })}>Import the current site content</button>
+            <SubmitButton busy="Importing…" className={buttonClass({ tone: 'quiet' })}>Import the current site content</SubmitButton>
           </form>
         )}
       </section>

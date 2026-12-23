@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkSpinner, Spinner } from '@/components/ui/Pending'
 import { Inbox, ExternalLink, HeartHandshake, House, Images, Info, LayoutList, LogOut, Mail, PanelBottom, PanelTop, Type } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -26,6 +27,7 @@ const idle = 'text-white/65 hover:bg-white/5 hover:text-white'
 export function AdminNav() {
   const path = usePathname()
   const [menu, setMenu] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   if (path === '/admin/login') return null
 
   return (
@@ -45,6 +47,7 @@ export function AdminNav() {
                 <Link key={href} href={href} onClick={() => setMenu(false)} aria-current={active ? 'page' : undefined} className={cn(item, active ? 'bg-white/10 text-white' : idle)}>
                   <Icon className={cn('size-4', active && 'text-sky')} />
                   {label}
+                  <LinkSpinner />
                 </Link>
               )
             })}
@@ -53,8 +56,8 @@ export function AdminNav() {
       </nav>
       <div className="border-t border-white/10 pt-3 md:mt-auto">
         <Link href="/" className={cn(item, idle)}><ExternalLink className="size-4" />View website</Link>
-        <button onClick={async () => { await browserClient().auth.signOut(); window.location.replace('/admin/login') }} className={cn(item, idle, 'w-full')}>
-          <LogOut className="size-4" />Sign out
+        <button disabled={leaving} onClick={async () => { setLeaving(true); await browserClient().auth.signOut(); window.location.replace('/admin/login') }} className={cn(item, idle, 'w-full')}>
+          {leaving ? <Spinner /> : <LogOut className="size-4" />}{leaving ? 'Signing out…' : 'Sign out'}
         </button>
       </div>
     </aside>

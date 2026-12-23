@@ -1,5 +1,6 @@
 'use client'
 
+import { Spinner } from '@/components/ui/Pending'
 import { useState, type FormEvent } from 'react'
 import { addPhoto } from '@/app/admin/actions'
 import { input } from '@/components/admin/InitiativeForm'
@@ -31,7 +32,7 @@ export function PhotoForm() {
       <label className="block text-sm font-medium md:col-span-2">Photos<input name="files" type="file" accept="image/*" multiple required className={input} /></label>
       <label className="block text-sm font-medium">Caption<input name="caption" required className={input} /></label>
       <label className="block text-sm font-medium">Year<input name="year" required className={input} /></label>
-      <button disabled={status.startsWith('Uploading')} className={buttonClass({ size: 'sm' }, 'justify-self-start')}>Upload</button>
+      <button disabled={status.startsWith('Uploading')} className={buttonClass({ size: 'sm' }, 'inline-flex items-center gap-2 justify-self-start')}>{status.startsWith('Uploading') && <Spinner />}Upload</button>
       <p role="status">{status}</p>
     </form>
   )

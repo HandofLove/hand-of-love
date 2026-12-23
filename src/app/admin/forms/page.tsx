@@ -1,3 +1,4 @@
+import { LinkSpinner } from '@/components/ui/Pending'
 import { Eye, X } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -37,12 +38,12 @@ export default async function Forms({ searchParams }: PageProps<'/admin/forms'>)
       <h1 className="mb-4 font-display">Forms</h1>
       <div className="mb-6 flex flex-wrap justify-between gap-3">
         <nav aria-label="Form" className={group}>
-          <Link href={`/admin/forms?form=volunteer&view=${view}`} className={tab(form === 'volunteer')}>Volunteer</Link>
-          <Link href={`/admin/forms?form=partner&view=${view}`} className={tab(form === 'partner')}>Partner with us</Link>
+          <Link href={`/admin/forms?form=volunteer&view=${view}`} className={tab(form === 'volunteer')}>Volunteer <LinkSpinner /></Link>
+          <Link href={`/admin/forms?form=partner&view=${view}`} className={tab(form === 'partner')}>Partner with us <LinkSpinner /></Link>
         </nav>
         <nav aria-label="View" className={group}>
-          <Link href={`/admin/forms?form=${form}&view=questions`} className={tab(view === 'questions')}>Questions</Link>
-          <Link href={`/admin/forms?form=${form}&view=responses`} className={tab(view === 'responses')}>Responses{count ? ` (${count})` : ''}</Link>
+          <Link href={`/admin/forms?form=${form}&view=questions`} className={tab(view === 'questions')}>Questions <LinkSpinner /></Link>
+          <Link href={`/admin/forms?form=${form}&view=responses`} className={tab(view === 'responses')}>Responses{count ? ` (${count})` : ''} <LinkSpinner /></Link>
         </nav>
       </div>
 
@@ -109,8 +110,8 @@ export default async function Forms({ searchParams }: PageProps<'/admin/forms'>)
               <div className="flex items-center justify-between border-t border-ink/10 px-4 py-3">
                 <span className="text-ink/60">{count} {count === 1 ? 'response' : 'responses'} · page {page} of {last}</span>
                 <span className="flex gap-4 font-medium text-brand">
-                  {page > 1 && <Link href={pageLink(page - 1)}>Previous</Link>}
-                  {page < last && <Link href={pageLink(page + 1)}>Next</Link>}
+                  {page > 1 && <Link href={pageLink(page - 1)}>Previous <LinkSpinner /></Link>}
+                  {page < last && <Link href={pageLink(page + 1)}>Next <LinkSpinner /></Link>}
                 </span>
               </div>
             </section>

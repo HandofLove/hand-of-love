@@ -1,5 +1,6 @@
 'use client'
 
+import { Spinner } from '@/components/ui/Pending'
 import { Bold, Heading2, Italic, Link as LinkIcon, List } from 'lucide-react'
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
@@ -58,7 +59,7 @@ export function InitiativeForm({ row }: { row: Row | null }) {
     <form onSubmit={submit}>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display">{row ? 'Edit initiative' : 'New initiative'}</h1>
-        <button disabled={pending || status === 'Uploading…'} className={buttonClass({ size: 'sm' })}>{pending ? 'Saving…' : 'Save initiative'}</button>
+        <button disabled={pending || status === 'Uploading…'} className={buttonClass({ size: 'sm' }, 'inline-flex items-center gap-2')}>{pending && <Spinner />}{pending ? 'Saving…' : 'Save initiative'}</button>
       </div>
       {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-red-700">{error}</p>}
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_18rem]">

@@ -1,5 +1,6 @@
 'use client'
 
+import { Spinner } from '@/components/ui/Pending'
 import { startTransition, useActionState, type FormEvent } from 'react'
 import { sendResponse } from '@/app/get-involved/actions'
 
@@ -39,7 +40,7 @@ export function QuestionForm({ form, questions, submit, thanks }: { form: 'volun
       })}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       {state.error && <p role="alert" className="text-red-700">{state.error}</p>}
-      <button disabled={pending} className="rounded-full bg-brand px-6 py-3 font-semibold text-white hover:bg-ink">{pending ? 'Sending…' : submit}</button>
+      <button disabled={pending} className="rounded-full bg-brand px-6 py-3 font-semibold text-white hover:bg-ink">{pending ? <span className="inline-flex items-center gap-2"><Spinner />Sending…</span> : submit}</button>
     </form>
   )
 }

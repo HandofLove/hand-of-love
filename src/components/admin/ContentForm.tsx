@@ -1,5 +1,6 @@
 'use client'
 
+import { Spinner } from '@/components/ui/Pending'
 import { Trash2 } from 'lucide-react'
 import { useState, useTransition } from 'react'
 import { savePage } from '@/app/admin/actions'
@@ -115,8 +116,8 @@ export function ContentForm({ page, initial }: { page: string; initial: Fields }
       ))}
       <div className="sticky bottom-0 flex items-center justify-end gap-4 border-t border-ink/10 bg-white/95 py-3 backdrop-blur">
         <p role="status" className="text-sm">{status}</p>
-        <button disabled={pending} className={buttonClass({ size: 'sm' }, 'mr-3')} onClick={() => start(async () => setStatus(await savePage(page, value)))}>
-          {pending ? 'Saving…' : 'Save changes'}
+        <button disabled={pending} className={buttonClass({ size: 'sm' }, 'mr-3 inline-flex items-center gap-2')} onClick={() => start(async () => setStatus(await savePage(page, value)))}>
+          {pending && <Spinner />}{pending ? 'Saving…' : 'Save changes'}
         </button>
       </div>
     </div>
