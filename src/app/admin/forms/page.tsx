@@ -107,7 +107,7 @@ export default async function Forms({ searchParams }: PageProps<'/admin/forms'>)
                 </table>
               </div>
               <div className="flex items-center justify-between border-t border-ink/10 px-4 py-3">
-                <span className="text-ink/60">{count} responses · page {page} of {last}</span>
+                <span className="text-ink/60">{count} {count === 1 ? 'response' : 'responses'} · page {page} of {last}</span>
                 <span className="flex gap-4 font-medium text-brand">
                   {page > 1 && <Link href={pageLink(page - 1)}>Previous</Link>}
                   {page < last && <Link href={pageLink(page + 1)}>Next</Link>}

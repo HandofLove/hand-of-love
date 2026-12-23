@@ -49,7 +49,7 @@ export default async function AdminGallery({ searchParams }: PageProps<'/admin/g
           </tbody>
         </table>
         <div className="flex items-center justify-between border-t border-ink/10 px-5 py-3 text-sm">
-          <span>{count ?? 0} photos · page {page} of {last}</span>
+          <span>{count ?? 0} {count === 1 ? 'photo' : 'photos'} · page {page} of {last}</span>
           <span className="flex gap-4 text-brand">
             {page > 1 && <Link href={`/admin/gallery?page=${page - 1}`}>Previous</Link>}
             {page < last && <Link href={`/admin/gallery?page=${page + 1}`}>Next</Link>}
