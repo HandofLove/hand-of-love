@@ -16,7 +16,6 @@ const footerLinks: Record<string, string> = { aboutLabel: 'About', initiativesLa
 const label = (k: string) => footerLinks[k] ? `Text of the link to the ${footerLinks[k]} page` : k.replace(/([A-Z0-9]+)/g, ' $1').replace(/^./, (c) => c.toUpperCase())
 
 function Group({ value, onChange }: { value: Fields; onChange: (v: Fields) => void }) {
-  const [status, setStatus] = useState('')
 
   return Object.entries(value).map(([k, v]) => {
     const set = (next: Value) => onChange({ ...value, [k]: next })
@@ -37,11 +36,7 @@ function Group({ value, onChange }: { value: Fields; onChange: (v: Fields) => vo
     }
     if (/image|circle/i.test(k)) {
       return (
-        <ImageDrop key={k} label={label(k)} src={v as string} status={status} onFile={async (file) => {
-          setStatus('Uploading…')
-          try { set((await upload(file)).url); setStatus('Uploaded. Remember to save.') }
-          catch (err) { setStatus(`Upload failed: ${(err as Error).message}`) }
-        }} />
+        <ImageDrop key={k} label={label(k)} src={v as string} onFile={async (file) => set((await upload(file)).url)} />
       )
     }
     const choices = k === 'type' ? ['Short answer', 'Long answer', 'Email', 'Phone', 'Multiple choice'] : k === 'required' ? ['No', 'Yes'] : null

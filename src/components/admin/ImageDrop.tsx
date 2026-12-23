@@ -1,6 +1,12 @@
-import { ImageUp } from 'lucide-react'
+'use client'
 
-export function ImageDrop({ label, src, status, onFile }: { label: string; src: string; status: string; onFile: (file: File) => void }) {
+import { ImageUp } from 'lucide-react'
+import { useState } from 'react'
+
+// Each box keeps its own status, so one upload never shows on the others
+export function ImageDrop({ label, src, onFile }: { label: string; src: string; onFile: (file: File) => Promise<void> }) {
+  const [status, setStatus] = useState('')
+
   return (
     <div className="font-medium">
       <p className="mb-1">{label}</p>
@@ -10,7 +16,18 @@ export function ImageDrop({ label, src, status, onFile }: { label: string; src: 
         <span className="flex items-center justify-center gap-2 py-3 text-ink/60 group-hover:text-brand">
           <ImageUp className="size-4" />{src ? 'Change photo' : 'Upload photo'}
         </span>
-        <input type="file" accept="image/*" className="sr-only" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+        <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (!file) return
+          setStatus('Uploading…')
+          try {
+            await onFile(file)
+            setStatus('Uploaded. Remember to save.')
+          } catch (err) {
+            setStatus(`Upload failed: ${(err as Error).message}`)
+          }
+        }} />
       </label>
       <p role="status" className="text-xs font-normal text-ink/60">{status}</p>
     </div>

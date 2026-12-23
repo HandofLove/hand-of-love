@@ -99,6 +99,7 @@ export function InitiativeForm({ row }: { row: Row | null }) {
                 </button>
               ))}
             </div>
+            <p role="status" className="text-xs text-ink/60">{status}</p>
             <input type="hidden" name="photos" value={JSON.stringify(photos)} />
           </div>
         </div>
@@ -107,10 +108,10 @@ export function InitiativeForm({ row }: { row: Row | null }) {
             <label className="flex items-center justify-between font-medium">Published<input type="checkbox" name="published" defaultChecked={row?.published} className="size-4 accent-brand" /></label>
           </div>
           <div className={card}>
-            <ImageDrop label="Cover photo" src={cover} status={status} onFile={async (file) => {
+            <ImageDrop label="Cover photo" src={cover} onFile={async (file) => {
               setStatus('Uploading…')
-              try { setCover((await upload(file)).url); setStatus('Uploaded') }
-              catch (err) { setStatus(`Upload failed: ${(err as Error).message}`) }
+              try { setCover((await upload(file)).url) }
+              finally { setStatus('') }
             }} />
             <input type="hidden" name="cover_image" value={cover} />
           </div>
