@@ -34,14 +34,14 @@ export async function saveInitiative(id: string | null, _: string, form: FormDat
   const { error } = id ? await db.from('initiatives').update(row).eq('id', id) : await db.from('initiatives').insert(row)
   if (error) return error.code === '23505' ? 'That web address is already used.' : error.message
   updateTag('content')
-  redirect('/admin')
+  redirect('/admin/initiatives')
 }
 
 export async function deleteInitiative(id: string) {
   const db = await requireAdmin()
   check(await db.from('initiatives').delete().eq('id', id))
   updateTag('content')
-  redirect('/admin')
+  redirect('/admin/initiatives')
 }
 
 export async function importStarter() {
